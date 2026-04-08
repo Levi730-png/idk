@@ -1,0 +1,164 @@
+# 🍽️ Dinner Wheel — Complete Setup Guide
+
+---
+
+## 📁 Project Structure
+
+```
+dinner-wheel/
+├── index.html
+├── package.json
+├── vite.config.js
+├── firebase.json            ← Firebase Hosting config
+├── .gitignore
+└── src/
+    ├── main.jsx             ← App entry point
+    ├── App.jsx              ← Root component
+    ├── App.css
+    ├── firebase/
+    │   └── firestore.js     ← Firebase init + data fetching
+    └── components/
+        ├── Wheel.jsx        ← SVG spinning wheel
+        ├── Wheel.css
+        ├── SpinButton.jsx   ← Spin button
+        ├── SpinButton.css
+        ├── Result.jsx       ← Selected dish display
+        └── Result.css
+```
+
+---
+
+## 🔥 Step 1 — Create a Firebase Project
+
+1. Go to [https://console.firebase.google.com](https://console.firebase.google.com)
+2. Click **"Add project"** → name it `dinner-wheel` → click through the wizard
+3. Once inside your project, click **"Firestore Database"** in the left sidebar
+4. Click **"Create database"**
+   - Choose **"Start in test mode"** (easy for development)
+   - Pick a region close to you (e.g. `europe-west`)
+   - Click **"Enable"**
+
+---
+
+## 🥗 Step 2 — Add Dishes to Firestore
+
+In the Firestore console:
+
+1. Click **"Start collection"**
+2. Set Collection ID to: `dishes`
+3. Add these 5 documents (click **"Auto-ID"** for each Document ID):
+
+| Field | Type | Value |
+|-------|------|-------|
+| name | string | Pizza |
+| description | string | Crispy Italian classic |
+
+Repeat for:
+- `Taco` / "Crunchy Mexican street food"
+- `Pasta` / "Comforting Italian favourite"
+- `Burger` / "Juicy beef with all the toppings"
+- `Sushi` / "Fresh Japanese rice rolls"
+
+---
+
+## 🔑 Step 3 — Get Your Firebase Config
+
+1. In the Firebase Console, click the **gear icon ⚙️** → **Project Settings**
+2. Scroll down to **"Your apps"** → click the **`</>`** (Web) icon
+3. Register the app (name it anything), **skip** Firebase Hosting for now
+4. Copy the `firebaseConfig` object — it looks like:
+
+```js
+const firebaseConfig = {
+  apiKey: "AIza...",
+  authDomain: "your-project.firebaseapp.com",
+  projectId: "your-project-id",
+  storageBucket: "your-project.appspot.com",
+  messagingSenderId: "123456789",
+  appId: "1:123:web:abc123"
+};
+```
+
+5. Paste it into `src/firebase/firestore.js`, replacing the placeholder values.
+
+---
+
+## 💻 Step 4 — Local Development
+
+Make sure you have [Node.js](https://nodejs.org) installed (v18+).
+
+```bash
+# 1. Enter the project folder
+cd dinner-wheel
+
+# 2. Install dependencies
+npm install
+
+# 3. Start the dev server
+npm run dev
+```
+
+Open [http://localhost:5173](http://localhost:5173) in your browser. 🎉
+
+---
+
+## 🐙 Step 5 — Push to GitHub
+
+1. Create a new repo at [https://github.com/new](https://github.com/new) — name it `dinner-wheel`
+2. Run these commands in your project folder:
+
+```bash
+git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/dinner-wheel.git
+git push -u origin main
+```
+
+---
+
+## 🚀 Step 6 — Deploy to Firebase Hosting
+
+```bash
+# 1. Install Firebase CLI (one-time)
+npm install -g firebase-tools
+
+# 2. Log in to Firebase
+firebase login
+
+# 3. Connect your project
+firebase use --add
+# → Select your project from the list
+
+# 4. Build the app
+npm run build
+
+# 5. Deploy!
+firebase deploy
+```
+
+Your app will be live at:
+`https://YOUR_PROJECT_ID.web.app` 🎊
+
+---
+
+## 🔄 Updating the App Later
+
+```bash
+npm run build
+firebase deploy
+```
+
+That's it! Every deploy takes ~30 seconds.
+
+---
+
+## 🛠️ Troubleshooting
+
+| Problem | Fix |
+|---------|-----|
+| Wheel shows blank | Check your `firebaseConfig` values in `firestore.js` |
+| "Permission denied" error | Make sure Firestore is in **test mode** |
+| `npm install` fails | Ensure Node.js v18+ is installed |
+| Deploy fails | Run `firebase login` again |
